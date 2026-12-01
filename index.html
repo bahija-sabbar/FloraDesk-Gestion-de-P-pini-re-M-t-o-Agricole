@@ -44,14 +44,14 @@
                 <h1>Dashboard</h1>
                 <p>Bonjour, bienvenue sur FloraDesk....</p>
             </div>
-
+<!-- 
             <div class="top-right">
-                <input type="search" placeholder="Rechercher une plante...">
+                <input type="search" placeholder="Rechercher une plante..."> -->
 
                 <div class="avatar">
                     <i class="fa-solid fa-user"></i>
                 </div>
-            </div>
+            <!-- </div> -->
         </div>
 
         <div class="statistique">
@@ -77,7 +77,7 @@
             </div>
 
             <div class="temp">
-                ☁️ 24°C
+                 24°C
             </div>
 
             <div class="weather-info">
@@ -91,17 +91,17 @@
         </div>
         <div class="inv-head">
             <h2>Inventaire</h2>
-            <button class="btn-green" onclick="openModal()">+ Ajouter une plante</button>
+            <button class="btn-green" id="openModal">+ Ajouter une plante</button>
         </div>
 
         <div class="card filters">
             <div><label>Rechercher une plante</label><input id="search" placeholder="Nom commun ou scientifique"></div>
             <div><label>Catégorie</label><select id="filterCat">
                     <option value="">Toutes les catégories</option>
-                    <option>Plante d'intérieur</option>
-                    <option>Aromatique</option>
-                    <option>Arbre fruitier</option>
-                    <option>Succulente</option>
+                    <option></option>
+                    <option></option>
+                    <option></option>
+                    <option></option>
                 </select></div>
             <div><label>Trier par</label><select id="sort">
                     <option value="name-asc">Nom A-Z</option>
@@ -111,11 +111,45 @@
                     <option value="qty">Quantité</option>
                 </select></div>
         </div>
+        <dialog class="dialog" id="modal">
+    <div class="modal-box">
+
+        <h3>Ajouter une plante</h3>
+<form>
+        <label>Nom commun *</label>
+        <input type="text" placeholder="Ex: Monstera">
+
+        <label>Nom scientifique</label>
+        <input type="text" placeholder="Ex: Monstera deliciosa">
+
+        <label>Catégorie</label>
+        <select>
+            <option>Aromatique</option>
+              <option></option>
+           
+        </select>
+
+        <label>Quantité *</label>
+        <input type="number" value="1">
+
+        <label>Prix (DH) *</label>
+        <input type="number" value="50">
+
+        <label>Image URL </label>
+        <input type="text" placeholder="https://...">
+</form>
+        <div class="modal-buttons">
+            <button class="btn-white" id="closeModal">Annuler</button>
+            <button class="btn-ajauter">Enregistrer</button>
+        </div>
+
+    </div>
+</dialog>
         <div class="cards">
         <article class="card plant">
 
     <div class="plant-img">
-        <img src="image.jpg" alt="Plante">
+        <img src="" alt="Plante">
     </div>
 
     <div class="plant-top">
@@ -140,7 +174,7 @@
  <article class="card plant">
 
     <div class="plant-img">
-        <img src="image.jpg" alt="Plante">
+        <img src="" alt="Plante">
     </div>
 
     <div class="plant-top">
@@ -165,43 +199,9 @@
 </div>
  
     </main>
-<!-- <div class="modal">
-    <div class="modal-box">
-
-        <h3>Ajouter une plante</h3>
-
-        <label>Nom commun *</label>
-        <input type="text" placeholder="Ex: Monstera">
-
-        <label>Nom scientifique</label>
-        <input type="text" placeholder="Ex: Monstera deliciosa">
-
-        <label>Catégorie</label>
-        <select>
-            <option>Plante d'intérieur</option>
-            <option>Aromatique</option>
-            <option>Arbre fruitier</option>
-            <option>Succulente</option>
-        </select>
-
-        <label>Quantité *</label>
-        <input type="number" value="1">
-
-        <label>Prix (DH) *</label>
-        <input type="number" value="50">
-
-        <label>Image URL (optionnel)</label>
-        <input type="url" placeholder="https://...">
-
-        <div class="modal-buttons">
-            <button class="btn-white">Annuler</button>
-            <button class="btn-green">Enregistrer</button>
-        </div>
-
-    </div>
-</div> -->
 
 
+<script src="./Js/script.js"></script>
 </body>
 
 </html>

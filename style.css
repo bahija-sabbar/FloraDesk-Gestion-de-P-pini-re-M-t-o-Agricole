@@ -124,7 +124,7 @@ body {
     background: var(--blanc);
     padding: 22px 24px;
     border-radius: 16px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+ 
 }
 
 /* Statistiques */
@@ -235,86 +235,161 @@ body {
 .cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
 }
-
-.plant {
-    padding: 18px;
-}
-
-.plant-img {
-    height: 200px;
+.cardPlante {
     background: var(--blanc);
-    border-radius: 12px;
-    overflow: hidden;
+    border: 1px solid --border;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px;
 }
+
 
 .plant-img img {
     width: 100%;
-    height: 100%;
+    height: 150px;
     object-fit: cover;
+    border-radius: 8px;
 }
 
-.plant-top {
+
+.cardPlante h3,
+.cardPlante b {
+    color:var(--vert);
+}
+
+.cardPlante p {
+    color:var(--text);
+    font-size: 13px;
+}
+
+
+.titre {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 18px 0 10px;
+}
+.titre h3 {
+    margin: 0;
 }
 
-.plant-top b {
-    font-size: 17px;
+.titre span {
+    background: #B42318;
+    color:var(--beige) ;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 8px;
 }
 
-.plant-top button {
-    border: none;
-    background: none;
-    color: var(--vert);
-    font-size: 16px;
-    cursor: pointer;
-    padding: 8px;
-}
-
-.plant i {
-    color: var(--text);
-    font-size: 14px;
-}
 
 .row-badge {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 15px 0;
-    gap: 8px;
 }
 
 .cat {
-    background: var(--blanc);
-    color: var(--vert);
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 12px;
-}
-
-.badge {
-    background: var(--beige);
-    color: #B71C1C;
-    padding: 6px 10px;
-    border-radius: 20px;
-    font-size: 12px;
+    background: beige;;
+    color:--vert;
+    padding: 5px 10px;
+    border-radius: 15px;
 }
 
 .meta {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-top: 15px;
-    color: #5A6B62;
-    font-size: 14px;
+    padding: 10px 0;
+    border-top: 1px solid --border;
 }
 
-.meta b {
+.plant-button {
+    display: flex;
+    gap: 10px;
+}
+
+.plant-button button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.plant-button button:first-child {
+    background: var(--blanc);
     color: var(--vert);
+}
+
+.plant-button button:last-child {
+    background: var(--beige);
+    color: #B42318;
+}
+
+
+
+.dialog {
+    width: 450px;
+    padding: 25px;
+    border: none;
+    border-radius: 16px;
+    margin: auto;
+    background: var(--vert);
+}
+
+.dialog::backdrop {
+   backdrop-filter: blur(1px);
+}
+
+.modal-box h3 {
+    color: var(--blanc);
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.modal-box label {
+    display: block;
+    margin: 12px 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal-box input,
+.modal-box select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid --border;
+    border-radius: 8px;
+    outline: none;
+}
+
+.modal-box input:focus,
+.modal-box select:focus {
+    border-color: var(--vert);
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-white {
+    background: --blanc;
+    color: var(--vert);
+}
+
+.btn-ajauter {
+    background: var(--noir);
+    color:var(--blanc);
 }
 
 
@@ -358,10 +433,6 @@ body {
 
     .filters div:first-child {
         grid-column: 1/-1
-    }
-
-    .grid {
-        grid-template-columns: 1fr 1fr
     }
 
     .top-right input {
@@ -428,14 +499,11 @@ body {
     .filters div {
         grid-column: 1/-1
     }
-
-
     .inv-head {
         flex-direction: column;
         align-items: stretch;
         gap: 12px
     }
-
     .btn-green {
         width: 100%
     }
