@@ -1,5 +1,3 @@
-
-
 :root {
     --vert: #245C43;
     --beige: #F6F4EE;
@@ -206,8 +204,8 @@ body {
 }
 
 .btn-green {
-    background:var(--vert);
-    color:var(--blanc);
+    background: var(--vert);
+    color: var(--blanc);
     border: none;
     padding: 13px 20px;
     border-radius: 12px;
@@ -216,20 +214,25 @@ body {
     min-height: 44px;
     font-size: 14px
 }
-.btn-green:hover{
-    background:var(--vert)}
-.filters{
-    display:grid;
-    grid-template-columns:1fr 240px 200px;
-    gap:16px
+
+.btn-green:hover {
+    background: var(--vert)
 }
-.filters label{
-    font-size:14px;
-    font-weight:600;
-    display:block;
-    margin-bottom:8px
+
+.filters {
+    display: grid;
+    grid-template-columns: 1fr 240px 200px;
+    gap: 16px
 }
- .cards {
+
+.filters label {
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px
+}
+
+.cards {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
@@ -266,14 +269,14 @@ body {
 .plant-top button {
     border: none;
     background: none;
-    color:var(--vert);
+    color: var(--vert);
     font-size: 16px;
     cursor: pointer;
     padding: 8px;
 }
 
 .plant i {
-    color:var(--text);
+    color: var(--text);
     font-size: 14px;
 }
 
@@ -286,7 +289,7 @@ body {
 }
 
 .cat {
-    background:var(--blanc);
+    background: var(--blanc);
     color: var(--vert);
     padding: 6px 10px;
     border-radius: 8px;
@@ -312,4 +315,131 @@ body {
 
 .meta b {
     color: var(--vert);
+}
+
+
+
+/* responsive */
+/* TABLET 768px */
+@media(max-width:768px) {
+    .sidebar {
+        width: 72px;
+        padding: 28px 10px
+    }
+
+    .sidebar .hide {
+        display: none
+    }
+
+    .logo {
+        justify-content: center
+    }
+
+    .nav a {
+        justify-content: center
+    }
+
+    .main {
+        margin-left: 72px;
+        padding: 20px
+    }
+
+    .kpis {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .kpis .card:last-child {
+        grid-column: 1/-1
+    }
+
+    .filters {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .filters div:first-child {
+        grid-column: 1/-1
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .top-right input {
+        width: 200px
+    }
+       .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* MOBILE 390px */
+@media(max-width:600px) {
+    .sidebar {
+        display: none
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 16px
+    }
+
+    .topbar {
+        flex-direction: column
+    }
+
+    .topbar h1 {
+        font-size: 24px
+    }
+
+    .top-right {
+        width: 100%
+    }
+
+    .top-right input {
+        flex: 1
+    }
+
+    .kpis {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .kpis .card:last-child {
+        grid-column: 1/-1
+    }
+
+    .weather {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px
+    }
+
+    .weather select {
+        width: 100%
+    }
+
+    .tip {
+        width: 100%
+    }
+
+    .filters {
+        grid-template-columns: 1fr
+    }
+
+    .filters div {
+        grid-column: 1/-1
+    }
+
+
+    .inv-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px
+    }
+
+    .btn-green {
+        width: 100%
+    }
+     .cards {
+        grid-template-columns: 1fr;
+    }
 }
