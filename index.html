@@ -60,7 +60,148 @@
             <div class="card kpi"><small>Valeur de l'inventaire</small><b id="kpiVal">18 500 DH</b></div>
 
         </div>
+        <div class="card weather">
+
+            <div>
+                <label>Ville</label>
+                <select>
+                    <option>Rabat</option>
+                    <option>Youssoufia</option>
+                    <option>Nador</option>
+                    <option>Safi</option>
+                    <option>Casablanca</option>
+                    <option>Agadir</option>
+                    <option>Marrakech</option>
+                    <option>Meknès</option>
+                </select>
+            </div>
+
+            <div class="temp">
+                ☁️ 24°C
+            </div>
+
+            <div class="weather-info">
+                <p>Vent : 14 km/h</p>
+                <p>Précipitations : 60 %</p>
+            </div>
+
+            <div class="tip">
+                Conseil : réduire l'arrosage extérieur en cas de pluie.
+            </div>
+        </div>
+        <div class="inv-head">
+            <h2>Inventaire</h2>
+            <button class="btn-green" onclick="openModal()">+ Ajouter une plante</button>
+        </div>
+
+        <div class="card filters">
+            <div><label>Rechercher une plante</label><input id="search" placeholder="Nom commun ou scientifique"></div>
+            <div><label>Catégorie</label><select id="filterCat">
+                    <option value="">Toutes les catégories</option>
+                    <option>Plante d'intérieur</option>
+                    <option>Aromatique</option>
+                    <option>Arbre fruitier</option>
+                    <option>Succulente</option>
+                </select></div>
+            <div><label>Trier par</label><select id="sort">
+                    <option value="name-asc">Nom A-Z</option>
+                    <option value="name-desc">Nom Z-A</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="qty">Quantité</option>
+                </select></div>
+        </div>
+        <div class="cards">
+        <article class="card plant">
+
+    <div class="plant-img">
+        <img src="image.jpg" alt="Plante">
+    </div>
+
+    <div class="plant-top">
+        <b>Monstera</b>
+ <button><i class="fa-solid fa-pen"></i></button>
+    <button><i class="fa-solid fa-trash"></i></button>
+    </div>
+
+    <i>Monstera deliciosa</i>
+
+    <div class="row-badge">
+        <span class="cat">Plante d'intérieur</span>
+        <span class="badge">Stock critique</span>
+    </div>
+
+    <div class="meta">
+        <span>Stock : <b>5 unités</b></span>
+        <b>150 DH</b>
+    </div>
+
+</article>
+ <article class="card plant">
+
+    <div class="plant-img">
+        <img src="image.jpg" alt="Plante">
+    </div>
+
+    <div class="plant-top">
+        <b>Monstera</b>
+ <button><i class="fa-solid fa-pen"></i></button>
+    <button><i class="fa-solid fa-trash"></i></button>
+    </div>
+
+    <i>Monstera deliciosa</i>
+
+    <div class="row-badge">
+        <span class="cat">Plante d'intérieur</span>
+        <span class="badge">Stock critique</span>
+    </div>
+
+    <div class="meta">
+        <span>Stock : <b>5 unités</b></span>
+        <b>150 DH</b>
+    </div>
+
+</article>
+</div>
+ 
     </main>
+<!-- <div class="modal">
+    <div class="modal-box">
+
+        <h3>Ajouter une plante</h3>
+
+        <label>Nom commun *</label>
+        <input type="text" placeholder="Ex: Monstera">
+
+        <label>Nom scientifique</label>
+        <input type="text" placeholder="Ex: Monstera deliciosa">
+
+        <label>Catégorie</label>
+        <select>
+            <option>Plante d'intérieur</option>
+            <option>Aromatique</option>
+            <option>Arbre fruitier</option>
+            <option>Succulente</option>
+        </select>
+
+        <label>Quantité *</label>
+        <input type="number" value="1">
+
+        <label>Prix (DH) *</label>
+        <input type="number" value="50">
+
+        <label>Image URL (optionnel)</label>
+        <input type="url" placeholder="https://...">
+
+        <div class="modal-buttons">
+            <button class="btn-white">Annuler</button>
+            <button class="btn-green">Enregistrer</button>
+        </div>
+
+    </div>
+</div> -->
+
+
 </body>
 
 </html>

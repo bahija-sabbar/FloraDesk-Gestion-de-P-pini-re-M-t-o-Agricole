@@ -1,158 +1,315 @@
+
+
 :root {
     --vert: #245C43;
     --beige: #F6F4EE;
     --noir: #1A2B23;
-    --text:#5A6B62;
+    --text: #5A6B62;
     --blanc: #FFFFFF;
     --vert-clair: #E8F0EB;
-    --border:#D8D2C4;
+    --border: #D8D2C4;
 }
 
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Poppins', sans-serif
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
     background: var(--beige);
     color: var(--noir);
     display: flex;
-    min-height: 100vh
+    min-height: 100vh;
 }
 
+/* Sidebar */
 .sidebar {
     width: 260px;
     background: var(--vert);
     color: var(--blanc);
     padding: 28px 18px;
     position: fixed;
-    left: 0;
     top: 0;
     bottom: 0;
     display: flex;
     flex-direction: column;
-    gap: 36px
+    gap: 36px;
 }
 
 .logo {
     font-size: 22px;
-    font-weight: 700;
+    font-weight: bold;
     display: flex;
-    gap: 10px;
     align-items: center;
-    padding: 0 8px
+    gap: 10px;
 }
 
 .nav {
     display: flex;
     flex-direction: column;
-    gap: 8px
+    gap: 8px;
 }
 
 .nav a {
-    padding: 13px 14px;
-    border-radius: 12px;
     color: var(--blanc);
     text-decoration: none;
+    padding: 13px;
+    border-radius: 12px;
     display: flex;
-    gap: 12px;
     align-items: center;
-    font-weight: 500
+    gap: 12px;
 }
 
-/* .nav a.active {
-    background: rgba(255, 255, 255, .18);
-    font-weight: 600
-} */
-
-.nav a:hover {
-    background: rgba(255, 255, 255, .12)
+.nav a:hover,
+.nav a.active {
+    background: rgba(255, 255, 255, 0.15);
 }
 
+/* Main */
 .main {
     flex: 1;
     margin-left: 260px;
-    padding: 28px 36px 40px;
+    padding: 28px 36px;
     display: flex;
     flex-direction: column;
     gap: 24px;
-    max-width: 1400px
 }
 
 .topbar {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px
+    align-items: center;
+    gap: 20px;
 }
 
 .topbar h1 {
     font-size: 32px;
-    line-height: 1.1
 }
 
 .topbar p {
-    color:var(--text);
+    color: var(--text);
     margin-top: 6px;
-    font-size: 15px
+    font-size: 15px;
 }
 
 .top-right {
     display: flex;
+    align-items: center;
     gap: 14px;
-    align-items: center
 }
 
 .top-right input {
     width: 320px;
     padding: 13px 16px;
-    border: 1px solid --border;
+    border: 1px solid var(--border);
     border-radius: 12px;
-    background: var(--blanc);
     outline: none;
-    font-size: 14px
 }
 
 .top-right input:focus {
     border-color: var(--vert);
-    box-shadow: 0 0 0 3px rgba(36, 92, 67, .15)
 }
 
 .avatar {
     width: 46px;
     height: 46px;
-    min-width: 46px;
-    background: var(--beige);
+    background: var(--vert-clair);
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font-size: 20px;
-    cursor: pointer
 }
 
+/* Cards */
+.card {
+    background: var(--blanc);
+    padding: 22px 24px;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+/* Statistiques */
 .statistique {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 22px
-}
-
-.card {
-    background:var(--blanc);
-    border-radius: 16px;
-    padding: 22px 24px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, .05)
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
 }
 
 .kpi small {
-    color:var(--text);
-    font-size: 14px
+    color: var(--text);
 }
 
 .kpi b {
-    font-size: 34px;
-    color:var(--vert);
     display: block;
-    margin-top: 8px
+    color: var(--vert);
+    font-size: 34px;
+    margin-top: 8px;
+}
+
+/* Weather */
+.weather {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.weather label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.weather select,
+.filters select,
+.filters input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--blanc);
+}
+
+.weather select {
+    width: 190px;
+}
+
+.temp {
+    color: var(--vert);
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.weather-info {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.tip {
+    flex: 1;
+    min-width: 260px;
+    background: var(--vert-clair);
+    padding: 14px 18px;
+    border-radius: 12px;
+}
+
+.inv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.inv-head h2 {
+    font-size: 20px;
+}
+
+.btn-green {
+    background:var(--vert);
+    color:var(--blanc);
+    border: none;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+    font-size: 14px
+}
+.btn-green:hover{
+    background:var(--vert)}
+.filters{
+    display:grid;
+    grid-template-columns:1fr 240px 200px;
+    gap:16px
+}
+.filters label{
+    font-size:14px;
+    font-weight:600;
+    display:block;
+    margin-bottom:8px
+}
+ .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.plant {
+    padding: 18px;
+}
+
+.plant-img {
+    height: 200px;
+    background: var(--blanc);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.plant-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.plant-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0 10px;
+}
+
+.plant-top b {
+    font-size: 17px;
+}
+
+.plant-top button {
+    border: none;
+    background: none;
+    color:var(--vert);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.plant i {
+    color:var(--text);
+    font-size: 14px;
+}
+
+.row-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    gap: 8px;
+}
+
+.cat {
+    background:var(--blanc);
+    color: var(--vert);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.badge {
+    background: var(--beige);
+    color: #B71C1C;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    color: #5A6B62;
+    font-size: 14px;
+}
+
+.meta b {
+    color: var(--vert);
 }
