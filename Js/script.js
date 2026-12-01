@@ -111,3 +111,57 @@ function afficherCatre(liste=plantes ) {
 
 // rechercher
 
+const rechercher=document.querySelector("#search")
+const filterCat=document.querySelector("#filterCat")
+
+
+rechercher.addEventListener("input",()=>{
+
+   const nom=rechercher.value.toLowerCase();
+
+    const resultat=plantes.filter(p=>p.name.toLowerCase().includes(nom));
+  afficherCatre(resultat)
+})
+
+// filtre par categorie
+function extraireCategorie(liste) {
+    const catUniques = [];
+
+    liste.forEach((plante) => {
+        const cat = plante.categorie;
+
+        if (cat && !catUniques.includes(cat)) {
+            catUniques.push(cat);
+        }
+    });
+
+    return catUniques;
+}
+
+function remplirCategorie(categories) {
+    if (!filterCat) return;
+
+    filterCat.innerHTML = '';
+
+    const optToutes = document.createElement('option');
+    optToutes.value = '';
+    optToutes.textContent = 'Toutes les catigorie';
+
+    filterCat.appendChild(optToutes);
+
+    categories.forEach((cat) => {
+        const opt = document.createElement('option');
+
+        opt.value = cat;
+        opt.textContent = cat;
+
+        filterCat.appendChild(opt);
+    });
+}
+function initialiserCategorie(plantes) {
+    const categorie = extraireCategorie(plantes);
+    remplirCategorie(categorie);
+}
+
+
+
