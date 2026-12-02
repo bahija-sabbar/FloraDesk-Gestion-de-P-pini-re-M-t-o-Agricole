@@ -1,126 +1,135 @@
-// const modal = document.querySelector("#modal");
+const modal = document.querySelector("#modal");
 
-// const openModal = document.querySelector("#openModal");
-// const closeModal = document.querySelector("#closeModal");
+const openModal = document.querySelector("#openModal");
+const closeModal = document.querySelector("#closeModal");
 
-// openModal.addEventListener("click", function() {
-//     modal.showModal();
-// });
+openModal.addEventListener("click", function () {
+    modal.showModal();
+});
 
-// closeModal.addEventListener("click", function() {
-//     modal.close();
-// });
+closeModal.addEventListener("click", function () {
+    modal.close();
+});
 
 let plantes = [];
 const cards = document.querySelector('.cards')
 
 const API = "./data/plantes.json"
 async function afficherPlantes() {
-   try {
-      const response = await fetch(API);
+    try {
+        const response = await fetch(API);
 
-      const data = await response.json();
-      plantes = data.plants;
-      afficherCatre();
-   } catch (error) {
-      console.log("Erreur :", error);
-   }
+        const data = await response.json();
+        plantes = data.plants;
+        initialiserCategorie(plantes);
+        actualiserKPIs();
+        afficherCatre();
+    } catch (error) {
+        console.log("Erreur :", error);
+    }
 }
 
 afficherPlantes();
 
 function creeCarte(plante) {
 
-   const article = document.createElement("article");
-   article.classList.add("cardPlante");
+    const article = document.createElement("article");
+    article.classList.add("cardPlante");
 
-   const divImg = document.createElement("div");
-   divImg.classList.add("plant-img");
+    const divImg = document.createElement("div");
+    divImg.classList.add("plant-img");
 
-   const img = document.createElement("img");
-   img.src = plante.image;
-   img.alt = plante.name;
+    const img = document.createElement("img");
+    img.src = plante.image;
+    img.alt = plante.name;
 
-   divImg.appendChild(img);
-   article.appendChild(divImg);
+    divImg.appendChild(img);
+    article.appendChild(divImg);
 
-const titre=document.createElement("div")
+    const titre = document.createElement("div")
+    titre.classList.add("titre");
 
-   const nom = document.createElement("h3");
-   nom.textContent = plante.name;
-   titre.appendChild(nom);
+    const nom = document.createElement("h3");
+    nom.textContent = plante.name;
+    titre.appendChild(nom);
 
-   if(plante.quantity<=5){
-      const span=document.createElement('span')
-      span.textContent="Stock critique"
-       titre.appendChild(span);
-   }
-  
-   article.appendChild(titre);
+    if (plante.quantity <= 5) {
+        const span = document.createElement('span')
+        span.textContent = "Stock critique";
+        titre.appendChild(span);
+    }
 
-   const description = document.createElement("p");
-   description.textContent = plante.scientificName;
-   article.appendChild(description);
+    article.appendChild(titre);
 
-   const rowBadge = document.createElement("div");
-   rowBadge.classList.add("row-badge");
+    const exposition = document.createElement("p");
+    exposition.textContent = plante.exposition;
+    article.appendChild(exposition)
 
-   const categorie = document.createElement("p");
-   categorie.classList.add("cat");
-   categorie.textContent = plante.category;
+    const description = document.createElement("p");
+    description.textContent = plante.scientificName;
+    article.appendChild(description);
 
-   rowBadge.append(categorie);
-   article.appendChild(rowBadge);
+    const rowBadge = document.createElement("div");
+    rowBadge.classList.add("row-badge");
 
-   const meta = document.createElement("div");
-   meta.classList.add("meta")
+    const categorie = document.createElement("p");
+    categorie.classList.add("cat");
+    categorie.textContent = plante.category;
 
-   const quantite = document.createElement("b");
-   quantite.textContent = plante.quantity + " unités";
+    rowBadge.append(categorie);
+    article.appendChild(rowBadge);
 
-   meta.appendChild(quantite);
+    const meta = document.createElement("div");
+    meta.classList.add("meta")
 
-   const prix = document.createElement("b");
-   prix.textContent = plante.price + " DH";
+    const quantite = document.createElement("b");
+    quantite.textContent = plante.quantity + " unités";
 
-   meta.appendChild(prix);
-   article.appendChild(meta);
+    meta.appendChild(quantite);
 
-   const plantButton = document.createElement("div");
-   plantButton.classList.add("plant-button");
-   const btnEdit = document.createElement("button");
-   btnEdit.textContent = "modifier";
-   const btnDelete = document.createElement("button");
-   btnDelete.textContent = "supprimer";
+    const prix = document.createElement("b");
+    prix.textContent = plante.price + " DH";
 
-   plantButton.append(btnEdit, btnDelete);
-   article.appendChild(plantButton);
+    meta.appendChild(prix);
+    article.appendChild(meta);
 
-   return article;
+    const plantButton = document.createElement("div");
+    plantButton.classList.add("plant-button");
+    const btnEdit = document.createElement("button");
+    btnEdit.textContent = "modifier";
+    const btnDelete = document.createElement("button");
+    btnDelete.textContent = "supprimer";
+    btnDelete.addEventListener("click", () => {
+        supprimerPlante(plante.id);
+    });
+    plantButton.append(btnEdit, btnDelete);
+    article.appendChild(plantButton);
+
+    return article;
 }
 
 
-function afficherCatre(liste=plantes ) {
-   cards.replaceChildren();
+function afficherCatre(liste = plantes) {
+    cards.replaceChildren();
 
-   liste.forEach(plante => {
-      const carte = creeCarte(plante);
-      cards.appendChild(carte);
-   });
+    liste.forEach(plante => {
+        const carte = creeCarte(plante);
+        cards.appendChild(carte);
+    });
 }
 
 // rechercher
 
-const rechercher=document.querySelector("#search")
-const filterCat=document.querySelector("#filterCat")
+const rechercher = document.querySelector("#search")
+const filterCat = document.querySelector("#filterCat")
 
 
-rechercher.addEventListener("input",()=>{
+rechercher.addEventListener("input", () => {
 
-   const nom=rechercher.value.toLowerCase();
+    const nom = rechercher.value.toLowerCase();
 
-    const resultat=plantes.filter(p=>p.name.toLowerCase().includes(nom));
-  afficherCatre(resultat)
+    const resultat = plantes.filter(p => p.name.toLowerCase().includes(nom));
+    afficherCatre(resultat)
 })
 
 // filtre par categorie
@@ -128,7 +137,7 @@ function extraireCategorie(liste) {
     const catUniques = [];
 
     liste.forEach((plante) => {
-        const cat = plante.categorie;
+        const cat = plante.category;
 
         if (cat && !catUniques.includes(cat)) {
             catUniques.push(cat);
@@ -164,4 +173,213 @@ function initialiserCategorie(plantes) {
 }
 
 
+
+filterCat.addEventListener('change', () => {
+    const categorieChoisie = filterCat.value;
+
+    const plantesFiltrees = categorieChoisie
+        ? plantes.filter(plante => plante.category === categorieChoisie)
+        : plantes;
+
+    afficherCatre(plantesFiltrees);
+});
+
+//  validation des champs
+
+const errorName = document.querySelector(".erreurNom")
+const errorcategorie = document.querySelector(".erreurcategorie")
+const errorExposition = document.querySelector(".erreurExposition ")
+const errorQuantite = document.querySelector(".erreurQuantite")
+const errorPrix = document.querySelector(".erreurPrix")
+const errorImage = document.querySelector(".erreurImage")
+function validationNom() {
+       const inputNom = document.getElementById("nom");
+    const nom = inputNom.value;
+    const regexNom = /^[A-Za-z ]+$/
+    
+
+    if (nom == "") {
+        errorName.textContent = "le nom obligatoire";
+        inputNom.style.border = "2px solid red";
+        errorName.style.color="red";
+        return false;
+
+    }
+    else if (!regexNom.test(nom)) {
+        errorName.textContent = "Nom invalide";
+        inputNom.style.border = "2px solid red";
+        errorName.style.color="red";
+        return false;
+    }
+    errorName.textContent = " ";
+     inputNom.style.border= "2px solid green";
+    return true;
+
+}
+  function validationExposition() {
+    const inputExposition=document.getElementById("exposition")
+    const Exposition = inputExposition.value;
+    const regexExposition = /^[A-Za-z ]+$/
+
+    if (Exposition == "") {
+        errorExposition.textContent = "le Exposition obligatoire";
+        inputExposition.style.border = "2px solid red";
+        errorExposition.style.color="red";
+        return false;
+    }
+    else if (!regexExposition.test(Exposition)) {
+        errorExposition.textContent = "Exposition invalide";
+        inputExposition.style.border = "2px solid red";
+        errorExposition.style.color="red";
+        return false;
+    }
+    errorExposition.textContent = "";
+     inputExposition.style.border = "2px solid green";
+    return true;
+
+}
+function validationCategorie() {
+   const inputCategorie=document.getElementById("categorie")
+    const categorie = inputCategorie.value;
+    if (categorie == "") {
+        errorcategorie.textContent = "choisi une categorie";
+        inputCategorie.style.border = "2px solid red";
+        errorcategorie.style.color="red";
+        return false;
+    }
+    errorcategorie.textContent = "";
+    inputCategorie.style.border = "2px solid green";
+
+    return true;
+}
+function validationQuantite() {
+   const inputQuantite=document.getElementById("quantite")
+    const quantite = inputQuantite.value;
+    if ( quantite == "" || quantite <0) {
+        errorQuantite.textContent = "la quantite doit etre positif";
+       inputQuantite.style.border = "2px solid red";
+        errorQuantite.style.color="red";
+        return false;
+    }
+    errorQuantite.textContent = "";
+   inputQuantite.style.border = "2px solid green";
+    return true;
+}
+function validationPrix() {
+   const inputPrix=document.getElementById("prix")
+    const prix = inputPrix.value;
+    const regexPrix= /^[0-9]+$/;
+    if ( prix == "" || prix <=0) {
+        errorPrix.textContent = "le prix doit etre positif";
+         inputPrix.style.border = "2px solid red";
+        errorPrix.style.color="red";
+        return false;
+    }
+    else if ( !regexPrix.test(prix)) {
+        errorPrix.textContent = "le prix doit etre des nombres";
+         inputPrix.style.border = "2px solid red";
+        errorPrix.style.color="red";
+        return false;
+    }
+     errorPrix.textContent = "";
+    inputPrix.style.border = "2px solid green";
+    return true;
+}
+function validationForm() {
+    let nomValide = validationNom();
+    let categorieValide = validationCategorie();
+    let expositionValide=validationExposition() ;
+    let QuantiteValide=validationQuantite() ;
+    let PrixValide=validationPrix() ;
+    return nomValide && categorieValide && expositionValide && QuantiteValide && PrixValide;
+}
+
+
+
+
+
+
+
+
+
+
+
+document.getElementById("nom").addEventListener("input", validationNom);
+
+document.getElementById("categorie").addEventListener("change", validationCategorie);
+document.getElementById("exposition").addEventListener("input", validationExposition);
+document.getElementById("quantite").addEventListener("input", validationQuantite);
+document.getElementById("prix").addEventListener("input", validationPrix);
+
+
+let i = plantes.length + 1;
+
+// ajouter
+const formPlante = document.getElementById("formPlante");
+function ajouterPlante() {
+    if (!validationForm()) {
+        return;
+    }
+    let nom = document.getElementById("nom").value;
+    let Exposition = document.getElementById("exposition").value;
+    let prix = document.getElementById("prix").value;
+    let categorie = document.getElementById("categorie").value;
+    let image = document.getElementById("imageUrl").value;
+    let quantite = document.getElementById("quantite").value;
+
+    let nouvellePlante = {
+        id: `plt-00${i++}`,
+        name: nom,
+        category: categorie,
+        exposition: Exposition,
+        quantity: parseInt(quantite),
+        price: parseFloat(prix),
+        image: image
+    };
+
+    plantes.unshift(nouvellePlante);
+    afficherCatre();
+    initialiserCategorie(plantes);
+    actualiserKPIs();
+    modal.close();
+    formPlante.reset();
+
+}
+
+document.querySelector(".btn-ajauter").addEventListener("click", ajouterPlante);
+
+
+function calculerTotalReferences() {
+    let res = plantes.filter(p => p.quantity != 0);
+    return res.length;
+
+}
+
+function calculerQuantiteTotale() {
+    return plantes.reduce((totale, plante) => totale + Number(plante.quantity), 0);
+}
+
+function calculerValeurTotale() {
+    return plantes.reduce((totale, plante) => totale + (Number(plante.quantity) * Number(plante.price)), 0);
+}
+function actualiserKPIs() {
+
+    document.querySelector("#kpiRef").textContent = calculerTotalReferences();
+    document.querySelector("#kpiStock").textContent = calculerQuantiteTotale() + " unités";
+    document.querySelector("#kpiVal").textContent = calculerValeurTotale() + " DH";
+
+}
+
+// supprimer
+
+function supprimerPlante(id) {
+    const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+
+    if (confirmation) {
+        plantes = plantes.filter(p => p.id !== id);
+        afficherCatre();
+        initialiserCategorie(plantes)
+        actualiserKPIs();
+    }
+}
 

@@ -265,12 +265,15 @@ body {
     color:var(--text);
     font-size: 13px;
 }
-
+.erreur{
+    color: yellow;
+}
 
 .titre {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
+     gap: 50px;
 }
 .titre h3 {
     margin: 0;
@@ -281,7 +284,8 @@ body {
     color:var(--beige) ;
     padding: 5px 8px;
     border-radius: 5px;
-    font-size: 8px;
+    font-size: 11px;
+     white-space: nowrap;
 }
 
 
@@ -334,7 +338,7 @@ body {
     border: none;
     border-radius: 16px;
     margin: auto;
-    background: var(--vert);
+    background: var(--beige);
 }
 
 .dialog::backdrop {
@@ -342,7 +346,7 @@ body {
 }
 
 .modal-box h3 {
-    color: var(--blanc);
+    color: var(--vert);
     margin-bottom: 20px;
     font-size: 22px;
 }
@@ -358,7 +362,7 @@ body {
 .modal-box select {
     width: 100%;
     padding: 12px;
-    border: 1px solid --border;
+    border: 1px solid ;
     border-radius: 8px;
     outline: none;
 }
@@ -383,12 +387,12 @@ body {
 }
 
 .btn-white {
-    background: --blanc;
-    color: var(--vert);
+    background: var(--vert-clair);
+    color: var(--noir);
 }
 
 .btn-ajauter {
-    background: var(--noir);
+    background: var(--vert);
     color:var(--blanc);
 }
 
