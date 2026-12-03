@@ -97,6 +97,9 @@ function creeCarte(plante) {
     plantButton.classList.add("plant-button");
     const btnEdit = document.createElement("button");
     btnEdit.textContent = "modifier";
+    btnEdit.addEventListener("click", () => {
+        modifier(plante.id);
+    });
     const btnDelete = document.createElement("button");
     btnDelete.textContent = "supprimer";
     btnDelete.addEventListener("click", () => {
@@ -118,21 +121,11 @@ function afficherCatre(liste = plantes) {
     });
 }
 
-// rechercher
+// rechercher // filtre par categorie
 
 const rechercher = document.querySelector("#search")
 const filterCat = document.querySelector("#filterCat")
-
-
-rechercher.addEventListener("input", () => {
-
-    const nom = rechercher.value.toLowerCase();
-
-    const resultat = plantes.filter(p => p.name.toLowerCase().includes(nom));
-    afficherCatre(resultat)
-})
-
-// filtre par categorie
+const sort=document.querySelector("#sort")
 function extraireCategorie(liste) {
     const catUniques = [];
 
@@ -174,15 +167,7 @@ function initialiserCategorie(plantes) {
 
 
 
-filterCat.addEventListener('change', () => {
-    const categorieChoisie = filterCat.value;
 
-    const plantesFiltrees = categorieChoisie
-        ? plantes.filter(plante => plante.category === categorieChoisie)
-        : plantes;
-
-    afficherCatre(plantesFiltrees);
-});
 
 //  validation des champs
 
@@ -193,58 +178,58 @@ const errorQuantite = document.querySelector(".erreurQuantite")
 const errorPrix = document.querySelector(".erreurPrix")
 const errorImage = document.querySelector(".erreurImage")
 function validationNom() {
-       const inputNom = document.getElementById("nom");
+    const inputNom = document.getElementById("nom");
     const nom = inputNom.value;
     const regexNom = /^[A-Za-z ]+$/
-    
+
 
     if (nom == "") {
         errorName.textContent = "le nom obligatoire";
         inputNom.style.border = "2px solid red";
-        errorName.style.color="red";
+        errorName.style.color = "red";
         return false;
 
     }
     else if (!regexNom.test(nom)) {
         errorName.textContent = "Nom invalide";
         inputNom.style.border = "2px solid red";
-        errorName.style.color="red";
+        errorName.style.color = "red";
         return false;
     }
     errorName.textContent = " ";
-     inputNom.style.border= "2px solid green";
+    inputNom.style.border = "2px solid green";
     return true;
 
 }
-  function validationExposition() {
-    const inputExposition=document.getElementById("exposition")
+function validationExposition() {
+    const inputExposition = document.getElementById("exposition")
     const Exposition = inputExposition.value;
     const regexExposition = /^[A-Za-z ]+$/
 
     if (Exposition == "") {
         errorExposition.textContent = "le Exposition obligatoire";
         inputExposition.style.border = "2px solid red";
-        errorExposition.style.color="red";
+        errorExposition.style.color = "red";
         return false;
     }
     else if (!regexExposition.test(Exposition)) {
         errorExposition.textContent = "Exposition invalide";
         inputExposition.style.border = "2px solid red";
-        errorExposition.style.color="red";
+        errorExposition.style.color = "red";
         return false;
     }
     errorExposition.textContent = "";
-     inputExposition.style.border = "2px solid green";
+    inputExposition.style.border = "2px solid green";
     return true;
 
 }
 function validationCategorie() {
-   const inputCategorie=document.getElementById("categorie")
+    const inputCategorie = document.getElementById("categorie")
     const categorie = inputCategorie.value;
     if (categorie == "") {
         errorcategorie.textContent = "choisi une categorie";
         inputCategorie.style.border = "2px solid red";
-        errorcategorie.style.color="red";
+        errorcategorie.style.color = "red";
         return false;
     }
     errorcategorie.textContent = "";
@@ -253,44 +238,44 @@ function validationCategorie() {
     return true;
 }
 function validationQuantite() {
-   const inputQuantite=document.getElementById("quantite")
+    const inputQuantite = document.getElementById("quantite")
     const quantite = inputQuantite.value;
-    if ( quantite == "" || quantite <0) {
+    if (quantite == "" || quantite < 0) {
         errorQuantite.textContent = "la quantite doit etre positif";
-       inputQuantite.style.border = "2px solid red";
-        errorQuantite.style.color="red";
+        inputQuantite.style.border = "2px solid red";
+        errorQuantite.style.color = "red";
         return false;
     }
     errorQuantite.textContent = "";
-   inputQuantite.style.border = "2px solid green";
+    inputQuantite.style.border = "2px solid green";
     return true;
 }
 function validationPrix() {
-   const inputPrix=document.getElementById("prix")
+    const inputPrix = document.getElementById("prix")
     const prix = inputPrix.value;
-    const regexPrix= /^[0-9]+$/;
-    if ( prix == "" || prix <=0) {
+    const regexPrix = /^[0-9]+$/;
+    if (prix == "" || prix <= 0) {
         errorPrix.textContent = "le prix doit etre positif";
-         inputPrix.style.border = "2px solid red";
-        errorPrix.style.color="red";
+        inputPrix.style.border = "2px solid red";
+        errorPrix.style.color = "red";
         return false;
     }
-    else if ( !regexPrix.test(prix)) {
+    else if (!regexPrix.test(prix)) {
         errorPrix.textContent = "le prix doit etre des nombres";
-         inputPrix.style.border = "2px solid red";
-        errorPrix.style.color="red";
+        inputPrix.style.border = "2px solid red";
+        errorPrix.style.color = "red";
         return false;
     }
-     errorPrix.textContent = "";
+    errorPrix.textContent = "";
     inputPrix.style.border = "2px solid green";
     return true;
 }
 function validationForm() {
     let nomValide = validationNom();
     let categorieValide = validationCategorie();
-    let expositionValide=validationExposition() ;
-    let QuantiteValide=validationQuantite() ;
-    let PrixValide=validationPrix() ;
+    let expositionValide = validationExposition();
+    let QuantiteValide = validationQuantite();
+    let PrixValide = validationPrix();
     return nomValide && categorieValide && expositionValide && QuantiteValide && PrixValide;
 }
 
@@ -312,7 +297,8 @@ document.getElementById("quantite").addEventListener("input", validationQuantite
 document.getElementById("prix").addEventListener("input", validationPrix);
 
 
-let i = plantes.length + 1;
+
+let idModification = null;
 
 // ajouter
 const formPlante = document.getElementById("formPlante");
@@ -326,18 +312,30 @@ function ajouterPlante() {
     let categorie = document.getElementById("categorie").value;
     let image = document.getElementById("imageUrl").value;
     let quantite = document.getElementById("quantite").value;
+    if (idModification === null) {
+        let nouvellePlante = {
+            id: new Date(),
+            name: nom,
+            category: categorie,
+            exposition: Exposition,
+            quantity: parseInt(quantite),
+            price: parseFloat(prix),
+            image: image
+        };
+        plantes.unshift(nouvellePlante);
+    } else {
+        let index = plantes.findIndex(p => p.id === idModification);
+        plantes[index].name = nom;
+        plantes[index].category = categorie;
+        plantes[index].exposition = Exposition;
+        plantes[index].quantity = parseInt(quantite);
+        plantes[index].price = parseFloat(prix);
+        plantes[index].image = image;
 
-    let nouvellePlante = {
-        id: `plt-00${i++}`,
-        name: nom,
-        category: categorie,
-        exposition: Exposition,
-        quantity: parseInt(quantite),
-        price: parseFloat(prix),
-        image: image
-    };
+        idModification = null;
+        document.querySelector(".btn-ajauter").textContent = "Ajouter";
+    }
 
-    plantes.unshift(nouvellePlante);
     afficherCatre();
     initialiserCategorie(plantes);
     actualiserKPIs();
@@ -383,3 +381,25 @@ function supprimerPlante(id) {
     }
 }
 
+// mofification
+
+
+function modifier(id) {
+
+    let plante = plantes.find(p => p.id === id);
+
+    if (!plante) return;
+
+    document.getElementById("nom").value = plante.name;
+    document.getElementById("categorie").value = plante.category;
+    document.getElementById("exposition").value = plante.exposition;
+    document.getElementById("quantite").value = plante.quantity;
+    document.getElementById("prix").value = plante.price;
+    document.getElementById("imageUrl").value = plante.image;
+
+    idModification = id;
+
+    document.querySelector(".btn-ajauter").textContent = "Modifier";
+
+    modal.showModal();
+}
