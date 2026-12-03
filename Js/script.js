@@ -165,6 +165,56 @@ function initialiserCategorie(plantes) {
     remplirCategorie(categorie);
 }
 
+function actualiserCards(plantes) {
+
+    const nomChoisie = rechercher.value.trim().toLowerCase();
+    const categorieChoisie = filterCat.value;
+    const triChoisie=sort.value;
+    const resultats = plantes.filter((plante) => {
+        const nom = (plante.name || "").toLowerCase();
+        const catigorie = (plante.category || "");
+        const NomRecherche = nom.includes(nomChoisie);
+        const categorieRechercher = categorieChoisie === "" ||
+            catigorie.includes(categorieChoisie);
+
+        return NomRecherche && categorieRechercher;
+    });
+    if(triChoisie==='price-asc'){
+         resultats.sort((a, b) => a.price - b.price);
+
+    }
+    else if(triChoisie==='price-desc'){
+         resultats.sort((a, b) => b.price - a.price);
+
+    }
+       else if(triChoisie==='name-ase'){
+         resultats.sort((a, b) =>  a.name.localeCompare(b.name));
+
+    }
+       else if(triChoisie==='name-desc'){
+         resultats.sort((a, b) =>  b.name.localeCompare(a.name));
+
+    }
+    
+     else if(triChoisie==='qty-asc'){
+         resultats.sort((a, b) => a.quantity - b.quantity);
+
+    }
+     else if(triChoisie==='qty-desc') {
+         resultats.sort((a, b) => b.quantity- a.quantity);
+
+    }
+    afficherCatre(resultats);
+}
+
+
+
+
+filterCat.addEventListener('change', () => actualiserCards(plantes));
+
+rechercher.addEventListener('input', () => actualiserCards(plantes));
+
+sort.addEventListener("change", () => actualiserCards(plantes));
 
 
 
