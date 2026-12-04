@@ -4,13 +4,30 @@ const openModal = document.querySelector("#openModal");
 const closeModal = document.querySelector("#closeModal");
 
 openModal.addEventListener("click", function () {
+    resetForm();
     modal.showModal();
 });
 
 closeModal.addEventListener("click", function () {
+    resetForm();
     modal.close();
 });
 
+function resetForm() {
+  formPlante.reset();
+  idModification = null;
+   document.querySelector(".btn-ajauter").textContent = "Enregistrer";
+   document.querySelector( "#title").textContent = "Ajouter une plante";
+    document.getElementById("nom").disabled = false;
+    document.getElementById("exposition").disabled = false;
+    document.getElementById("imageUrl").disabled = false;
+  formPlante.querySelectorAll("input, select").forEach(input => {
+    input.style.border = "";
+  });
+  document.querySelectorAll(".erreurNom, .erreurcategorie, .erreurExposition, .erreurQuantite, .erreurPrix, .erreurImage").forEach(e => {
+     e.textContent = "";
+  });
+}
 let plantes = [];
 const cards = document.querySelector('.cards')
 
@@ -40,8 +57,9 @@ function creeCarte(plante) {
     divImg.classList.add("plant-img");
 
     const img = document.createElement("img");
-    img.src = plante.image;
+    img.src = (plante.image && plante.image.trim() !== "") ? plante.image : "./images/image.png";
     img.alt = plante.name;
+ 
 
     divImg.appendChild(img);
     article.appendChild(divImg);
@@ -114,6 +132,10 @@ function creeCarte(plante) {
 
 function afficherCatre(liste = plantes) {
     cards.replaceChildren();
+      if(liste.length === 0){
+    cards.innerHTML = "<p>Aucune plante trouvée</p>";
+    return;
+  }
 
     liste.forEach(plante => {
         const carte = creeCarte(plante);
@@ -126,6 +148,7 @@ function afficherCatre(liste = plantes) {
 const rechercher = document.querySelector("#search")
 const filterCat = document.querySelector("#filterCat")
 const sort=document.querySelector("#sort")
+const btnReset = document.querySelector("#btnReset");
 function extraireCategorie(liste) {
     const catUniques = [];
 
@@ -172,10 +195,10 @@ function actualiserCards(plantes) {
     const triChoisie=sort.value;
     const resultats = plantes.filter((plante) => {
         const nom = (plante.name || "").toLowerCase();
+        const nomSc = (plante.scientificName || "").toLowerCase();
         const catigorie = (plante.category || "");
-        const NomRecherche = nom.includes(nomChoisie);
-        const categorieRechercher = categorieChoisie === "" ||
-            catigorie.includes(categorieChoisie);
+        const NomRecherche = nom.includes(nomChoisie)||  nomSc.includes(nomChoisie);
+        const categorieRechercher =  categorieChoisie === "" || catigorie.includes(categorieChoisie);
 
         return NomRecherche && categorieRechercher;
     });
@@ -187,7 +210,7 @@ function actualiserCards(plantes) {
          resultats.sort((a, b) => b.price - a.price);
 
     }
-       else if(triChoisie==='name-ase'){
+       else if(triChoisie==='name-asc'){
          resultats.sort((a, b) =>  a.name.localeCompare(b.name));
 
     }
@@ -216,6 +239,13 @@ rechercher.addEventListener('input', () => actualiserCards(plantes));
 
 sort.addEventListener("change", () => actualiserCards(plantes));
 
+
+btnReset.addEventListener("click", () => {
+    rechercher.value = "";
+    filterCat.value = "";
+    sort.value = "";
+    actualiserCards(plantes);
+});
 
 
 
@@ -254,16 +284,9 @@ function validationNom() {
 function validationExposition() {
     const inputExposition = document.getElementById("exposition")
     const Exposition = inputExposition.value;
-    const regexExposition = /^[A-Za-z ]+$/
 
     if (Exposition == "") {
-        errorExposition.textContent = "le Exposition obligatoire";
-        inputExposition.style.border = "2px solid red";
-        errorExposition.style.color = "red";
-        return false;
-    }
-    else if (!regexExposition.test(Exposition)) {
-        errorExposition.textContent = "Exposition invalide";
+        errorExposition.textContent = "choisi une Exposition obligatoire";
         inputExposition.style.border = "2px solid red";
         errorExposition.style.color = "red";
         return false;
@@ -296,6 +319,12 @@ function validationQuantite() {
         errorQuantite.style.color = "red";
         return false;
     }
+    else if(!/^\d+$/.test(quantite)) {
+        errorQuantite.textContent = "la quantite doit etre positif";
+        inputQuantite.style.border = "2px solid red";
+        errorQuantite.style.color = "red";
+        return false;
+    }
     errorQuantite.textContent = "";
     inputQuantite.style.border = "2px solid green";
     return true;
@@ -303,7 +332,7 @@ function validationQuantite() {
 function validationPrix() {
     const inputPrix = document.getElementById("prix")
     const prix = inputPrix.value;
-    const regexPrix = /^[0-9]+$/;
+    const regexPrix =/^\d+(\.\d{1,2})?$/;
     if (prix == "" || prix <= 0) {
         errorPrix.textContent = "le prix doit etre positif";
         inputPrix.style.border = "2px solid red";
@@ -320,13 +349,36 @@ function validationPrix() {
     inputPrix.style.border = "2px solid green";
     return true;
 }
+function validationImage() {
+    const inputImage = document.getElementById("imageUrl");
+    const image = inputImage.value;
+    const regexImage =/^https?:\/\/.+/;
+
+        if (image === "") {
+        errorImage.textContent = "";
+        inputImage.style.border = "2px solid green";
+        return true;
+    }
+
+     else if (!regexImage.test(image)) {
+        errorImage.textContent = "Lien invalide, doit commencer par http:// ou https://";
+        inputImage.style.border = "2px solid red";
+        errorImage.style.color = "red";
+        return false;
+    }
+    errorImage.textContent = " ";
+    inputImage.style.border = "2px solid green";
+    return true;
+
+}
 function validationForm() {
     let nomValide = validationNom();
     let categorieValide = validationCategorie();
     let expositionValide = validationExposition();
     let QuantiteValide = validationQuantite();
     let PrixValide = validationPrix();
-    return nomValide && categorieValide && expositionValide && QuantiteValide && PrixValide;
+    let imageValide=validationImage();
+    return nomValide && categorieValide && expositionValide && QuantiteValide && PrixValide && imageValide;
 }
 
 
@@ -345,6 +397,7 @@ document.getElementById("categorie").addEventListener("change", validationCatego
 document.getElementById("exposition").addEventListener("input", validationExposition);
 document.getElementById("quantite").addEventListener("input", validationQuantite);
 document.getElementById("prix").addEventListener("input", validationPrix);
+document.getElementById("imageUrl").addEventListener("input", validationImage);
 
 
 
@@ -364,7 +417,7 @@ function ajouterPlante() {
     let quantite = document.getElementById("quantite").value;
     if (idModification === null) {
         let nouvellePlante = {
-            id: new Date(),
+            id: Date.now(),
             name: nom,
             category: categorie,
             exposition: Exposition,
@@ -375,15 +428,13 @@ function ajouterPlante() {
         plantes.unshift(nouvellePlante);
     } else {
         let index = plantes.findIndex(p => p.id === idModification);
-        plantes[index].name = nom;
+     
         plantes[index].category = categorie;
-        plantes[index].exposition = Exposition;
         plantes[index].quantity = parseInt(quantite);
         plantes[index].price = parseFloat(prix);
-        plantes[index].image = image;
-
+      
         idModification = null;
-        document.querySelector(".btn-ajauter").textContent = "Ajouter";
+    
     }
 
     afficherCatre();
@@ -393,9 +444,10 @@ function ajouterPlante() {
     formPlante.reset();
 
 }
-
-document.querySelector(".btn-ajauter").addEventListener("click", ajouterPlante);
-
+formPlante.addEventListener("submit", function(e) {
+    e.preventDefault();
+    ajouterPlante();
+});
 
 function calculerTotalReferences() {
     let res = plantes.filter(p => p.quantity != 0);
@@ -434,12 +486,13 @@ function supprimerPlante(id) {
 // mofification
 
 
-function modifier(id) {
+
+    function modifier(id) {
 
     let plante = plantes.find(p => p.id === id);
 
     if (!plante) return;
-
+    resetForm();
     document.getElementById("nom").value = plante.name;
     document.getElementById("categorie").value = plante.category;
     document.getElementById("exposition").value = plante.exposition;
@@ -448,8 +501,111 @@ function modifier(id) {
     document.getElementById("imageUrl").value = plante.image;
 
     idModification = id;
-
-    document.querySelector(".btn-ajauter").textContent = "Modifier";
-
+     document.querySelector(".btn-ajauter").textContent = "modifier";
+    document.querySelector( "#title").textContent = "Modifier la plante";
+    document.getElementById("nom").disabled = true;
+    document.getElementById("exposition").disabled =true;
+    document.getElementById("imageUrl").disabled =true;
     modal.showModal();
+  
 }
+
+
+
+
+
+
+
+
+
+
+
+const listVille = document.getElementById("villes");
+const inputVille = document.getElementById("ville");
+const tempEl = document.getElementById("temperature");
+const ventEl = document.getElementById("vent");
+const pluieEl = document.getElementById("pluie");
+const conseilEl = document.getElementById("conseil");
+const loader = document.getElementById("loader");
+const erreurEl = document.getElementById("erreurMeteo");
+
+async function rechercherVille( ville){
+     const res=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=10&language=fr&countryCode=MA`);
+ if(!res.ok){
+    throw new Error("indisponible"); 
+ }
+   const data= await res.json();
+  if(!data.results || data.results.length === 0){
+        throw new Error("Ville introuvable.");
+    } console.log(data)
+    return data.results;
+  
+}
+
+function remplirVille(results){
+   listVille.textContent="";
+        for (let i = 0; i < results.length; i++) {
+        let option = document.createElement("option");
+        option.value = results[i].name;
+        option.textContent = results[i].name;
+        listVille.append(option);
+    }
+    return results[0];
+
+
+  }
+async function afficherMeteo(ville) {
+    loader.hidden=false;
+    erreurEl.textContent="";
+    try{
+        const villes=await rechercherVille(ville);
+        const place=remplirVille(villes);
+
+    const res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,precipitation,weather_code,wind_speed_10m`);
+     if(!res.ok){
+    throw new Error("erreur "); 
+ }
+ const data= await res.json();
+ console.log(data);
+ const meteo=data.current;
+console.log(meteo)
+tempEl.textContent=`${meteo.temperature_2m}°C`;
+ ventEl.textContent = `Vent : ${meteo.wind_speed_10m} km/h`;
+ pluieEl.textContent = `Précipitations : ${meteo.precipitation} mm`;
+switch(true){
+  case meteo.precipitation > 0:
+    conseilEl.textContent = "Conseil : réduire l'arrosage extérieur en cas de pluie.";
+    break;
+
+  case meteo.temperature_2m > 30:
+    conseilEl.textContent = "Conseil : arroser tôt le matin, il fait chaud.";
+    break;
+
+  default:
+    conseilEl.textContent = "Conseil : arrosage normal aujourd'hui.";
+    break;
+}
+
+   }catch(err){
+        if (err.message === "Ville introuvable.") {
+            erreurEl.textContent = "Ville introuvable.";
+        } else {
+            erreurEl.textContent = "Pas de connexion. Vérifiez votre réseau et réessayez.";
+        }   
+         erreurEl.style.color = "red";
+}finally{
+ loader.hidden = true;
+}
+
+
+}
+inputVille.addEventListener("input", () => {
+  if(inputVille.value.trim() !== ""){
+    afficherMeteo(inputVille.value.trim());
+  }
+})
+afficherMeteo(inputVille) 
+ 
+console.log(listVille);
+console.log(inputVille);
+ 

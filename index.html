@@ -10,8 +10,7 @@
 </head>
 
 <body>
-    <aside class="sidebar">
-
+    <nav class="sidebar">
         <div class="logo">
             <i class="fa-solid fa-leaf"></i>
             FloraDesk
@@ -22,73 +21,61 @@
                 <i class="fa-solid fa-house"></i>
                 Tableau de bord
             </a>
-
             <a href="#">
                 <i class="fa-solid fa-seedling"></i>
                 Inventaire
             </a>
-
             <a href="#">
                 <i class="fa-solid fa-gear"></i>
                 Paramètres
             </a>
         </div>
-
-    </aside>
+    </nav>
 
     <main class="main">
 
-        <div class="topbar">
+        <section class="topbar">
 
             <div>
                 <h1>Dashboard</h1>
                 <p>Bonjour, bienvenue sur FloraDesk....</p>
             </div>
-<!-- 
-            <div class="top-right">
-                <input type="search" placeholder="Rechercher une plante..."> -->
+        </section>
 
-                <div class="avatar">
-                    <i class="fa-solid fa-user"></i>
-                </div>
-            <!-- </div> -->
-        </div>
-
-        <div class="statistique">
+        <section class="statistique">
             <div class="card kpi"><small>Total références</small><b id="kpiRef">24</b></div>
             <div class="card kpi"><small>Stock total</small><b id="kpiStock">1 250 unités</b></div>
             <div class="card kpi"><small>Valeur de l'inventaire</small><b id="kpiVal">18 500 DH</b></div>
 
-        </div>
-        <div class="card weather">
+        </section>
+        <section class="card weather">
 
             <div>
-                <label>Ville</label>
-                <select>
-                    <option>Rabat</option>
-                    <option>Youssoufia</option>
-                    <option>Nador</option>
-                    <option>Safi</option>
-                    <option>Casablanca</option>
-                    <option>Agadir</option>
-                    <option>Marrakech</option>
-                    <option>Meknès</option>
-                </select>
+                <label>Ville </label>
+                <input type="text" id="ville" list="villes" name="ville" placeholder="Ex: safi">
+                <datalist id="villes">
+
+                   
+
+                </datalist>
             </div>
 
-            <div class="temp">
-                 24°C
+            <div class="temp" id="temperature">
+             
             </div>
 
             <div class="weather-info">
-                <p>Vent : 14 km/h</p>
-                <p>Précipitations : 60 %</p>
+                <p id="vent"></p>
+                <p id="pluie"> </p>
             </div>
 
-            <div class="tip">
-                Conseil : réduire l'arrosage extérieur en cas de pluie.
+            <div class="tip" id="conseil">
+              
             </div>
-        </div>
+            <p id="loader" hidden>Chargement...</p>
+            <p id="erreurMeteo"></p>
+        </section >
+<section>
         <div class="inv-head">
             <h2>Inventaire</h2>
             <button class="btn-green" id="openModal">+ Ajouter une plante</button>
@@ -96,124 +83,96 @@
 
         <div class="card filters">
             <div><label>Rechercher une plante</label>
-                <input id="search" placeholder="Nom commun ou scientifique"></div>
+                <input id="search" placeholder="Nom commun ou scientifique">
+            </div>
             <div><label>Catégorie</label>
                 <select id="filterCat">
                     <!-- <option value="">Toutes les catégories</option> -->
-                </select></div>
-            <div><label>Trier par</label>
+                </select>
+            </div>
+            <div>
+                 <label>Trier par</label>
                 <select id="sort">
+                    <option value=" ">tri par :</option>
                     <option value="name-asc">Nom A-Z</option>
                     <option value="name-desc">Nom Z-A</option>
                     <option value="price-asc">Prix croissant</option>
                     <option value="price-desc">Prix décroissant</option>
                     <option value="qty-asc">Quantité croissant</option>
-                     <option value="qty-desc">Quantité décroissant</option>
-                </select></div>
+                    <option value="qty-desc">Quantité décroissant</option>
+                </select>
+            </div>
+            <button id="btnReset" type="button">Réinitialiser</button>
         </div>
+        </section>
+
         <dialog class="dialog" id="modal">
-    <div class="modal-box">
+            <div class="modal-box">
 
-        <h3>Ajouter une plante</h3>
-<form id="formPlante">
-        <label for ="nom">Nom *</label>
-        <input type="text" id="nom" placeholder="Ex: Monstera">
-        <p class="erreurNom"></p>
+                <h3 id="title">Ajouter une plante</h3>
+                <form id="formPlante">
+                    <label for="nom">Nom *</label>
+                    <input type="text" id="nom" placeholder="Ex: Monstera">
+                    <p class="erreurNom"></p>
 
-        <label for="categorie">Catégorie</label>
-        <select id="categorie">
-            <option value="">Choisir une catégorie</option>
-            <option value="Aromatique">Aromatique</option>
-            <option>Aromatique</option>
-            <option>Aromatiqueaaaaaaa</option>
-            <option>Aromatique</option>
-        </select>
-        <p class="erreurcategorie"></p>
+                    <label for="categorie">Catégorie</label>
+                    <select id="categorie">
+    
+                        <option value="">Choisir une catégorie</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                        <option value="Arbustes">Arbustes</option>
+                        <option value="Plantes aquatiques">Plantes aquatiques</option>
+                        <option value="Plantes ornementales">Plantes ornementales</option>
+                        <option value="Cactus">Cactus</option>
+                    </select>
+                    <p class="erreurcategorie"></p>
 
+                    <label for="exposition">Exposition</label>
+                    <select id="exposition">
+                        <option value="">Choisir une exposition</option>
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                        <option value="Ombre">Ombre</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
 
-         <label for="exposition">Exposition</label>
-        <input id="exposition" type="text" placeholder="Ex: Mi-ombre">
-        <p class="erreurExposition"></p>
+                    </select>
+                    <p class="erreurExposition"></p>
+                    <label for="quantite">Quantité *</label>
+                    <input id="quantite" type="number" value="1">
+                    <p class="erreurQuantite"></p>
 
+                    <label for="prix">Prix (DH) *</label>
+                    <input id="prix" type="number" step="any" placeholder="50">
+                    <p class="erreurPrix"></p>
 
-        <label for="quantite">Quantité *</label>
-        <input id ="quantite" type="number" value="1">
-         <p class="erreurQuantite"></p>
+                    <label for="imageUrl">Image URL </label>
+                    <input id="imageUrl" type="text" placeholder="https://...">
+                    <p class="erreurImage"></p>
 
-        <label for="prix">Prix (DH) *</label>
-        <input id ="prix" type="number" placeholder="50">
-          <p class="erreurPrix"></p>
-
-        <label for="imageUrl">Image URL </label>
-        <input id="imageUrl" type="text" placeholder="https://...">
-        <p class="erreurImage"></p>
-</form>
-        <div class="modal-buttons">
-            <button class="btn-white" id="closeModal">Annuler</button>
-            <button class="btn-ajauter">Enregistrer</button>
-        </div>
-
-    </div>
-</dialog>
-        <div class="cards">
-
+                    <div class="modal-buttons">
+                        <button class="btn-white" id="closeModal">Annuler</button>
+                        <button type="submit" class="btn-ajauter">Enregistrer</button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
+        <section  class="cards">
+            
             <p>chargement .....</p>
-        <!-- <article class="card plant">
+           
+        </section >
 
-    <div class="plant-img">
-        <img src="" alt="Plante">
-    </div>
-
-    <div class="plant-top">
-        <b>Monstera</b>
- <button><i class="fa-solid fa-pen"></i></button>
-    <button><i class="fa-solid fa-trash"></i></button>
-    </div>
-
-    <i>Monstera deliciosa</i>
-
-    <div class="row-badge">
-        <span class="cat">Plante d'intérieur</span>
-        <span class="badge">Stock critique</span>
-    </div>
-
-    <div class="meta">
-        <span>Stock : <b>5 unités</b></span>
-        <b>150 DH</b>
-    </div>
-
-</article>
- <article class="card plant">
-
-    <div class="plant-img">
-        <img src="" alt="Plante">
-    </div>
-
-    <div class="plant-top">
-        <b>Monstera</b>
- <button><i class="fa-solid fa-pen"></i></button>
-    <button><i class="fa-solid fa-trash"></i></button>
-    </div>
-
-    <i>Monstera deliciosa</i>
-
-    <div class="row-badge">
-        <span class="cat">Plante d'intérieur</span>
-        <span class="badge">Stock critique</span>
-    </div>
-
-    <div class="meta">
-        <span>Stock : <b>5 unités</b></span>
-        <b>150 DH</b>
-    </div>
-
-</article> -->
-</div>
- 
     </main>
+    <footer>
+
+    </footer>
 
 
-<script src="./Js/script.js"></script>
+    <script src="./Js/script.js"></script>
 </body>
 
 </html>
