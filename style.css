@@ -13,6 +13,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Poppins', sans-serif;
+    
 }
 
 body {
@@ -22,12 +23,13 @@ body {
     min-height: 100vh;
 }
 
+
 /* Sidebar */
 .sidebar {
     width: 260px;
     background: var(--vert);
     color: var(--blanc);
-    padding: 28px 18px;
+    padding: 28px 10px;
     position: fixed;
     top: 0;
     bottom: 0;
@@ -36,7 +38,7 @@ body {
     gap: 36px;
 }
 
-.logo {
+.logo {                                      
     font-size: 22px;
     font-weight: bold;
     display: flex;
@@ -212,7 +214,8 @@ body {
     font-weight: 600;
     cursor: pointer;
     min-height: 44px;
-    font-size: 14px
+    font-size: 14px;
+    margin-bottom: 20px;
 }
 
 .btn-green:hover {
@@ -238,7 +241,7 @@ body {
 }
 .cardPlante {
     background: var(--blanc);
-    border: 1px solid --border;
+    border: 1px solid  var(--border);
     border-radius: 10px;
     padding: 15px;
     display: flex;
@@ -265,9 +268,7 @@ body {
     color:var(--text);
     font-size: 13px;
 }
-.erreur{
-    color: yellow;
-}
+
 
 .titre {
     display: flex;
@@ -295,7 +296,7 @@ body {
 
 .cat {
     background: beige;;
-    color:--vert;
+    color: var(--vert);
     padding: 5px 10px;
     border-radius: 15px;
 }
@@ -304,7 +305,7 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 10px 0;
-    border-top: 1px solid --border;
+    border-top: 1px solid  var(--border);
 }
 
 .plant-button {
@@ -396,7 +397,26 @@ body {
     color:var(--blanc);
 }
 
+#btnReset {
+     background: var(--vert);
+    color: var(--blanc);
+    border: none;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 44px;
+    font-size: 14px
+}
+#ville{
+  width: 320px;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
 
+}
+   
 
 /* responsive */
 /* TABLET 768px */
@@ -406,7 +426,7 @@ body {
         padding: 28px 10px
     }
 
-    .sidebar .hide {
+    .sidebar span {
         display: none
     }
 
@@ -423,11 +443,11 @@ body {
         padding: 20px
     }
 
-    .kpis {
+    .statistique{
         grid-template-columns: 1fr 1fr
     }
 
-    .kpis .card:last-child {
+    .statistique .card:last-child {
         grid-column: 1/-1
     }
 
@@ -449,13 +469,14 @@ body {
 
 /* MOBILE 390px */
 @media(max-width:600px) {
-    .sidebar {
-        display: none
-    }
+  
 
+.sidebar{
+    display: none;
+}
     .main {
         margin-left: 0;
-        padding: 16px
+        padding-top: 65px;
     }
 
     .topbar {
@@ -474,11 +495,11 @@ body {
         flex: 1
     }
 
-    .kpis {
+    .statistique {
         grid-template-columns: 1fr 1fr
     }
 
-    .kpis .card:last-child {
+    .statistique .card:last-child {
         grid-column: 1/-1
     }
 

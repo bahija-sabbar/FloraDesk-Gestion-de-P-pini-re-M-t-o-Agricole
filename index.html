@@ -10,34 +10,37 @@
 </head>
 
 <body>
+    <header>
+
     <nav class="sidebar">
         <div class="logo">
             <i class="fa-solid fa-leaf"></i>
-            FloraDesk
+           <span> FloraDesk</span>
         </div>
 
         <div class="nav">
-            <a href="#" class="active">
+            <a href="#" >
                 <i class="fa-solid fa-house"></i>
-                Tableau de bord
+                <span>Tableau de bord</span>
             </a>
-            <a href="#">
+            <a href="#Inventaire">
                 <i class="fa-solid fa-seedling"></i>
-                Inventaire
+                <span>Inventaire</span>
             </a>
-            <a href="#">
-                <i class="fa-solid fa-gear"></i>
-                Paramètres
+                 <a href="#cardss" >
+                <i class="fa-solid fa-table-cells"></i>
+                <span>Affichage des Plantes</span>
             </a>
+         
         </div>
     </nav>
+    </header>
 
     <main class="main">
-
         <section class="topbar">
 
             <div>
-                <h1>Dashboard</h1>
+                <h1>FloraDesk</h1>
                 <p>Bonjour, bienvenue sur FloraDesk....</p>
             </div>
         </section>
@@ -51,16 +54,13 @@
         <section class="card weather">
 
             <div>
-                <label>Ville </label>
+                <label for="ville">Ville </label>
                 <input type="text" id="ville" list="villes" name="ville" placeholder="Ex: safi">
-                <datalist id="villes">
-
-                   
-
+                <datalist id="villes">  
                 </datalist>
             </div>
 
-            <div class="temp" id="temperature">
+            <div class="temp" id="temperature" aria-live="">
              
             </div>
 
@@ -75,23 +75,25 @@
             <p id="loader" hidden>Chargement...</p>
             <p id="erreurMeteo"></p>
         </section >
-<section>
+<section id="Inventaire">
         <div class="inv-head">
             <h2>Inventaire</h2>
             <button class="btn-green" id="openModal">+ Ajouter une plante</button>
         </div>
 
         <div class="card filters">
-            <div><label>Rechercher une plante</label>
+            <div>
+                <label for="search">Rechercher une plante</label>
                 <input id="search" placeholder="Nom commun ou scientifique">
             </div>
-            <div><label>Catégorie</label>
+            <div>
+                <label for="filterCat">Catégorie</label>
                 <select id="filterCat">
-                    <!-- <option value="">Toutes les catégories</option> -->
+            
                 </select>
             </div>
             <div>
-                 <label>Trier par</label>
+                 <label for="sort">Trier par</label>
                 <select id="sort">
                     <option value=" ">tri par :</option>
                     <option value="name-asc">Nom A-Z</option>
@@ -142,7 +144,7 @@
                     </select>
                     <p class="erreurExposition"></p>
                     <label for="quantite">Quantité *</label>
-                    <input id="quantite" type="number" value="1">
+                    <input id="quantite" type="number" placeholder="1">
                     <p class="erreurQuantite"></p>
 
                     <label for="prix">Prix (DH) *</label>
@@ -160,15 +162,15 @@
                 </form>
             </div>
         </dialog>
-        <section  class="cards">
-            
+        <section  class="cards" id="cardss">
+
             <p>chargement .....</p>
            
         </section >
 
     </main>
     <footer>
-
+<!-- <p> projet FloraDesk 2026</p> -->
     </footer>
 
 

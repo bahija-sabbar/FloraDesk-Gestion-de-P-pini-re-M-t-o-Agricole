@@ -1,3 +1,4 @@
+
 const modal = document.querySelector("#modal");
 
 const openModal = document.querySelector("#openModal");
@@ -115,6 +116,8 @@ function creeCarte(plante) {
     plantButton.classList.add("plant-button");
     const btnEdit = document.createElement("button");
     btnEdit.textContent = "modifier";
+   btnEdit.style.backgroundColor = " #81e0a4";
+   btnEdit.style.color = "white";
     btnEdit.addEventListener("click", () => {
         modifier(plante.id);
     });
@@ -130,10 +133,10 @@ function creeCarte(plante) {
 }
 
 
-function afficherCatre(liste = plantes) {
+function afficherCatre(liste=plantes) {
     cards.replaceChildren();
       if(liste.length === 0){
-    cards.innerHTML = "<p>Aucune plante trouvée</p>";
+    cards.innerHTML = "<p >Aucune plante trouvée</p>";
     return;
   }
 
@@ -204,6 +207,7 @@ function actualiserCards(plantes) {
     });
     if(triChoisie==='price-asc'){
          resultats.sort((a, b) => a.price - b.price);
+
 
     }
     else if(triChoisie==='price-desc'){
@@ -392,7 +396,6 @@ function validationForm() {
 
 
 document.getElementById("nom").addEventListener("input", validationNom);
-
 document.getElementById("categorie").addEventListener("change", validationCategorie);
 document.getElementById("exposition").addEventListener("input", validationExposition);
 document.getElementById("quantite").addEventListener("input", validationQuantite);
@@ -535,7 +538,7 @@ async function rechercherVille( ville){
     throw new Error("indisponible"); 
  }
    const data= await res.json();
-  if(!data.results || data.results.length === 0){
+  if(!data.results ){
         throw new Error("Ville introuvable.");
     } console.log(data)
     return data.results;
@@ -604,8 +607,6 @@ inputVille.addEventListener("input", () => {
     afficherMeteo(inputVille.value.trim());
   }
 })
-afficherMeteo(inputVille) 
- 
-console.log(listVille);
-console.log(inputVille);
+inputVille.value = "Youssoufia";
+afficherMeteo("Youssoufia");
  
